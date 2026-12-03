@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:todo_app/controllers/to_do_controller.dart';
 import 'package:todo_app/models/to_do_model.dart';
-import 'package:todo_app/views/add_task_dialog.dart';
+import 'package:todo_app/views/components/add_task_dialog.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
