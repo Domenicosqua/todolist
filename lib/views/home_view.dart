@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:todo_app/app_design.dart';
 import 'package:todo_app/controllers/to_do_controller.dart';
 import 'package:todo_app/models/to_do_model.dart';
 import 'package:todo_app/views/components/add_task_dialog.dart';
@@ -46,7 +47,10 @@ class _HomeViewState extends State<HomeView> {
               ? Center(
                   child: ElevatedButton(
                     onPressed: _openAddDialog,
-                    child: const Text('Lista vuota, aggiungi task'),
+                    child: const Text(
+                      'Lista vuota, aggiungi task',
+                      style: const TextStyle(fontSize: AppDesign.bigText),
+                    ),
                   ),
                 )
               : ListView.builder(
@@ -54,13 +58,17 @@ class _HomeViewState extends State<HomeView> {
                   itemBuilder: (context, index) {
                     final task = tasks[index];
                     return Card(
-                      margin: const EdgeInsets.all(8),
-                      color: task.toBeDone
-                          ? Colors.amberAccent.shade100
-                          : Colors.green.shade100,
+                      margin: const EdgeInsets.all(AppDesign.spaceSmall),
+                      color: task.toBeDone ? AppDesign.notDone : AppDesign.done,
                       child: ListTile(
-                        title: Text(task.title),
-                        subtitle: Text(task.description),
+                        title: Text(
+                          task.title,
+                          style: const TextStyle(fontSize: AppDesign.bigText),
+                        ),
+                        subtitle: Text(
+                          task.description,
+                          style: const TextStyle(fontSize: AppDesign.smallText),
+                        ),
                         trailing: Wrap(
                           spacing: 5,
                           children: [

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:todo_app/app_design.dart';
 import 'package:todo_app/models/to_do_model.dart';
 
 class AddTaskDialog extends StatefulWidget {
@@ -66,7 +67,7 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.all(AppDesign.spaceSmall),
                 child: TextFormField(
                   controller: _titleController,
                   decoration: InputDecoration(labelText: 'Titolo'),
@@ -76,7 +77,7 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.all(AppDesign.spaceSmall),
                 child: TextFormField(
                   controller: _descriptionController,
                   decoration: InputDecoration(labelText: 'Descrizione'),
@@ -86,7 +87,7 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.all(8),
+                padding: const EdgeInsets.all(AppDesign.spaceSmall),
                 child: TextButton.icon(
                   onPressed: () {
                     setState(() {
@@ -102,12 +103,12 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
                   ),
                 ),
               ),
-              SizedBox(height: 20),
+              SizedBox(height: AppDesign.spaceMedium),
               ElevatedButton(
                 onPressed: _submitForm,
                 child: const Text('Salva'),
               ),
-              SizedBox(height: 5),
+              SizedBox(height: AppDesign.spaceSmall),
               TextButton(
                 onPressed: () => Navigator.pop(context),
                 child: const Text('Annulla'),
