@@ -21,16 +21,19 @@ class ToDoController extends ChangeNotifier {
   }
 
   Future<void> updateToDo(
-    int index,
+    String id,
     String? title,
     String? descr,
     bool? done,
   ) async {
+    final index = _tasks.indexWhere((task) => task.id == id);
+    if (index == -1) return;
+    final currentTask = _tasks[index];
     final task = ToDoModel(
-      id: _tasks[index].id,
-      title: title ?? _tasks[index].title,
-      description: descr ?? _tasks[index].description,
-      toBeDone: done ?? _tasks[index].toBeDone,
+      id: currentTask.id,
+      title: title ?? currentTask.title,
+      description: descr ?? currentTask.description,
+      toBeDone: done ?? currentTask.toBeDone,
     );
     await _dbService.updateToDo(task);
     await getTasks();
@@ -41,3 +44,17 @@ class ToDoController extends ChangeNotifier {
     await getTasks();
   }
 }
+
+// Future<void> updateStatus(String id, bool done) async {
+//   final index = _tasks.indexWhere((task) => task.id == id);
+//   if (index == -1) return;
+//   final currentTask = _tasks[index];
+//   final task = ToDoModel(
+//     id: currentTask.id,
+//     title: currentTask.title,
+//     description: currentTask.description,
+//     toBeDone: done,
+//   );
+//   await _dbService.updateToDo(task);
+//   await getTasks();
+// }

@@ -3,6 +3,8 @@ import 'package:todo_app/app_design.dart';
 import 'package:todo_app/controllers/to_do_controller.dart';
 import 'package:todo_app/models/to_do_model.dart';
 import 'package:todo_app/views/components/add_task_dialog.dart';
+import 'package:todo_app/views/components/bottom_app_bar.dart';
+import 'package:todo_app/views/components/to_do_list_widget.dart';
 
 class HomeView extends StatefulWidget {
   const HomeView({super.key});
@@ -40,7 +42,9 @@ class _HomeViewState extends State<HomeView> {
     return ListenableBuilder(
       listenable: controller,
       builder: (context, child) {
-        final tasks = controller.tasks;
+        final tasks = controller.tasks
+            .where((task) => task.toBeDone == true)
+            .toList();
         return Scaffold(
           appBar: AppBar(title: const Text('TodoList'), centerTitle: true),
           body: tasks.isEmpty
@@ -49,61 +53,16 @@ class _HomeViewState extends State<HomeView> {
                     onPressed: _openAddDialog,
                     child: const Text(
                       'Lista vuota, aggiungi task',
-                      style: const TextStyle(fontSize: AppDesign.bigText),
+                      style: TextStyle(fontSize: AppDesign.bigText),
                     ),
                   ),
                 )
-              : ListView.builder(
-                  itemCount: tasks.length,
-                  itemBuilder: (context, index) {
-                    final task = tasks[index];
-                    return Card(
-                      margin: const EdgeInsets.all(AppDesign.spaceSmall),
-                      color: task.toBeDone ? AppDesign.notDone : AppDesign.done,
-                      child: ListTile(
-                        title: Text(
-                          task.title,
-                          style: const TextStyle(fontSize: AppDesign.bigText),
-                        ),
-                        subtitle: Text(
-                          task.description,
-                          style: const TextStyle(fontSize: AppDesign.smallText),
-                        ),
-                        trailing: Wrap(
-                          spacing: 5,
-                          children: [
-                            IconButton(
-                              onPressed: () async {
-                                final result = await showDialog<ToDoModel>(
-                                  context: context,
-                                  builder: (_) => AddTaskDialog(todo: task),
-                                );
-                                if (result == null) return;
-                                await controller.updateToDo(
-                                  index,
-                                  result.title,
-                                  result.description,
-                                  result.toBeDone,
-                                );
-                              },
-                              icon: Icon(Icons.edit),
-                            ),
-                            IconButton(
-                              onPressed: () async {
-                                await controller.deleteToDo(task.id!);
-                              },
-                              icon: Icon(Icons.delete),
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                ),
+              : ToDoListWidget(tasks: tasks, controller: controller),
           floatingActionButton: FloatingActionButton(
             onPressed: _openAddDialog,
             child: Icon(Icons.add),
           ),
+          bottomNavigationBar: BottomNavBar(currentIndex: 0),
         );
       },
     );

@@ -1,0 +1,48 @@
+import 'package:flutter/material.dart';
+import 'package:todo_app/views/completed_view.dart';
+import 'package:todo_app/views/home_view.dart';
+
+class BottomNavBar extends StatelessWidget {
+  final int currentIndex;
+  const BottomNavBar({super.key, required this.currentIndex});
+
+  void _onTap(BuildContext context, int index) {
+    if (index == currentIndex) return;
+
+    Widget destination;
+    switch (index) {
+      case 0:
+        destination = const HomeView();
+        break;
+      case 1:
+        destination = const CompletedView();
+      default:
+        return;
+    }
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => destination),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BottomAppBar(
+      shape: const CircularNotchedRectangle(),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          IconButton(
+            onPressed: () => _onTap(context, 0),
+            icon: const Icon(Icons.list),
+          ),
+          IconButton(
+            onPressed: () => _onTap(context, 1),
+            icon: const Icon(Icons.done_all),
+          ),
+        ],
+      ),
+    );
+  }
+}
